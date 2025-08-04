@@ -38,7 +38,7 @@ def register_model_tools(mcp: FastMCP):
         
         result = await public_request(url)
         
-        return result
+        return result["items"]
 
     @mcp.tool()
     async def search(keywords: str) -> List[Dict[str, Any]]:
@@ -58,7 +58,7 @@ def register_model_tools(mcp: FastMCP):
         
         result = await public_request(url)
         
-        return result
+        return result["items"]
 
     @mcp.tool()
     async def schema(model_id: str) -> Dict[str, Any]:
