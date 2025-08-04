@@ -60,7 +60,8 @@ def register_storage_tools(mcp: FastMCP):
                     upload_response = await client.put(
                         upload_url,
                         content=file_content,
-                        headers={"Content-Type": content_type}
+                        headers={"Content-Type": content_type},
+                        timeout=httpx.Timeout(connect=10.0, read=None, write=None, pool=None)
                     )
                     upload_response.raise_for_status()
             
